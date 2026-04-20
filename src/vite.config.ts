@@ -13,13 +13,6 @@ export default defineConfig({
     server: {
         port: 6060,
         host: '0.0.0.0',
-        proxy: {
-            '/api': {
-                target: 'http://localhost:4000/',
-                secure: false,
-                changeOrigin: true,
-            },
-        },
     },
     resolve: {
         extensions: ['.js', '.vue', '.ts'],

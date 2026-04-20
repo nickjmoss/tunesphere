@@ -1,18 +1,43 @@
-# Vue 3 + TypeScript + Vite
+# Tunesphere
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Spotify stats and recommendations. Vue 3 + TypeScript + Vite frontend; Netlify Functions for Spotify OAuth. Built with [Bun](https://bun.sh/).
 
-## Recommended IDE Setup
+## Prerequisites
 
-- [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+- [Bun](https://bun.sh/) 1.1+
+- A Spotify developer app (`CLIENT_ID` and `CLIENT_SECRET`)
 
-## Type Support For `.vue` Imports in TS
+## Setup
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+```sh
+bun install
+```
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+Create a `.env` file at the repo root:
 
-1. Disable the built-in TypeScript Extension
-   1. Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-   2. Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+```env
+CLIENT_ID=your_spotify_client_id
+CLIENT_SECRET=your_spotify_client_secret
+REDIRECT_URL=http://localhost:8888/api/callback
+MAIN_URL=http://localhost:8888
+```
+
+## Development
+
+```sh
+bun run dev
+```
+
+This runs `netlify dev`, which serves the Vite frontend and the functions under a single origin (default: `http://localhost:8888`). `/api/*` requests are routed to functions in `netlify/functions/`.
+
+## Build
+
+```sh
+bun run build
+```
+
+Outputs the frontend to `dist/frontend-build/`.
+
+## Deployment
+
+Deployed via Netlify. Connect this repo to a Netlify site and set the required environment variables (`CLIENT_ID`, `CLIENT_SECRET`, `REDIRECT_URL`, `MAIN_URL`) in the site's settings. Netlify picks up `netlify.toml` and builds with Bun automatically.
