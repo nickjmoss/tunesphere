@@ -1,7 +1,7 @@
 import axios, { AxiosResponse } from 'axios';
 import { defineStore } from 'pinia';
 import { Artist, ForYouTrack, Playlist } from '../types';
-// @ts-expect-error old npm package
+// @ts-ignore old npm package
 import ColorThief from 'colorthief';
 import { useSpotifyStore } from '..';
 import { useRecStore } from './Recommendations';
@@ -235,6 +235,7 @@ export const useForYouStore = defineStore('ForYouStore', {
             }
         },
         getDominantColor() {
+            // @ts-ignore old npm package typings
             const colorThief = new ColorThief();
             const img = document.getElementById(
                 'for-you-image',
