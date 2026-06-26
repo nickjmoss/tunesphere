@@ -5,5 +5,5 @@
 </template>
 
 <style scoped lang="scss">
-@import './SpotifySpinner.scss';
+@use './SpotifySpinner.scss';
 </style>

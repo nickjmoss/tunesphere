@@ -93,5 +93,5 @@ const spotifyStore = useSpotifyStore();
 </template>
 
 <style scoped lang="scss">
-@import './App.scss';
+@use './App.scss';
 </style>

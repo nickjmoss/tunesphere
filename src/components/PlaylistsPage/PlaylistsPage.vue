@@ -106,5 +106,5 @@ const handleSortChange = (value: string) => {
 </template>
 
 <style scoped lang="scss">
-@import './PlaylistsPage.scss';
+@use './PlaylistsPage.scss';
 </style>

@@ -124,5 +124,5 @@ const handleEnded = () => {
 </template>
 
 <style scoped lang="scss">
-@import './SpotifyTrack.scss';
+@use './SpotifyTrack.scss';
 </style>

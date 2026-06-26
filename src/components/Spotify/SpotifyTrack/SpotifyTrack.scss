@@ -1,4 +1,4 @@
-@import "../../../styles/variables.scss";
+@use "../../../styles/variables.scss" as *;
 
 .track-wrapper {
     width: 100%;
@@ -10,12 +10,11 @@
     gap: 15px;
 
     .album-track {
-        width: auto;
         display: flex;
         align-items: center;
         flex-grow: 1;
+        min-width: 0;
         user-select: none;
-        width: 80%;
 
         .index {
             display: flex;
@@ -45,6 +44,7 @@
             align-items: flex-start;
             font-weight: 300;
             width: 80%;
+            min-width: 0;
             margin-left: 15px;
 
             .track {
@@ -89,6 +89,7 @@
         font-size: 15px;
         margin-right: 5px;
         gap: 15px;
+        flex-shrink: 0;
 
         .listen {
             visibility: hidden;

@@ -209,5 +209,5 @@ const handleClick = () => {
 </template>
 
 <style scoped lang="scss">
-@import './HomePage.scss';
+@use './HomePage.scss';
 </style>

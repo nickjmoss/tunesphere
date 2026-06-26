@@ -71,5 +71,5 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
-@import './ArtistsPage.scss';
+@use './ArtistsPage.scss';
 </style>

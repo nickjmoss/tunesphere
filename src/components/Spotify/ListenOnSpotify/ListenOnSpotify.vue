@@ -22,5 +22,5 @@ defineProps({
 </template>
 
 <style lang="scss" scoped>
-@import './ListenOnSpotify.scss';
+@use './ListenOnSpotify.scss';
 </style>

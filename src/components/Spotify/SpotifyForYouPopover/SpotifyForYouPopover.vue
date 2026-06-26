@@ -168,5 +168,5 @@ const radioOptions = [
 </template>
 
 <style scoped lang="scss">
-@import './SpotifyForYouPopover.scss';
+@use './SpotifyForYouPopover.scss';
 </style>

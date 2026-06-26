@@ -1,4 +1,5 @@
-@import "../../styles/variables.scss";
+@use "../../styles/variables.scss" as *;
+@use "sass:color";
 
 .home-wrapper {
     display: flex;
@@ -144,7 +145,7 @@
                         &:hover {
                             cursor: pointer;
                             transform: scaleX(1.1) scaleY(1.1);
-                            fill: lighten($spotify-green, $amount: 5%);
+                            fill: color.adjust($spotify-green, $lightness: 5%);
                         }
                     }
                 }

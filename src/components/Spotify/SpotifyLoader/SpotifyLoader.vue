@@ -9,5 +9,5 @@ import SpotifyBarsIcon from '../SpotifyBarsIcon/SpotifyBarsIcon.vue';
 </template>
 
 <style scoped lang="scss">
-@import './SpotifyLoader.scss';
+@use './SpotifyLoader.scss';
 </style>

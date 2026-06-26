@@ -17,5 +17,5 @@ defineProps({
 </template>
 
 <style scoped lang="scss">
-@import './SpotifyBarsIcon.scss';
+@use './SpotifyBarsIcon.scss';
 </style>

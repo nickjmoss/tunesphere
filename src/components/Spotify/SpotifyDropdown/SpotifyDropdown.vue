@@ -115,5 +115,5 @@ const toggleDropdown = () => {
 </template>
 
 <style scoped lang="scss">
-@import './SpotifyDropdown.scss';
+@use './SpotifyDropdown.scss';
 </style>
