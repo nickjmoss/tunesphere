@@ -49,5 +49,5 @@ defineProps({
 </template>
 
 <style scoped lang="scss">
-@import './SpotifyButton.scss';
+@use './SpotifyButton.scss';
 </style>

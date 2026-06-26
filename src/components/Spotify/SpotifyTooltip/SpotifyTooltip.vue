@@ -17,5 +17,5 @@ defineProps({
 </template>
 
 <style scoped lang="scss">
-@import './SpotifyTooltip.scss';
+@use './SpotifyTooltip.scss';
 </style>

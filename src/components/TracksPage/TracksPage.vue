@@ -69,5 +69,5 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
-@import './TracksPage.scss';
+@use './TracksPage.scss';
 </style>

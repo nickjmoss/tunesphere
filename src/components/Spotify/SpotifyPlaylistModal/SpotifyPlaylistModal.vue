@@ -157,5 +157,5 @@ const handleCancel = () => {
 </template>
 
 <style scoped lang="scss">
-@import './SpotifyPlaylistModal.scss';
+@use './SpotifyPlaylistModal.scss';
 </style>

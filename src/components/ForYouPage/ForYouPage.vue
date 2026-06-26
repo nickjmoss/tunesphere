@@ -166,5 +166,5 @@ onUnmounted(forYouStore.destroy);
 </template>
 
 <style scoped lang="scss">
-@import './ForYouPage.scss';
+@use './ForYouPage.scss';
 </style>

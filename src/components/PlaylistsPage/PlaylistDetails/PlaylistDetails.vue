@@ -184,5 +184,5 @@ onUnmounted(() => {
 </template>
 
 <style scoped lang="scss">
-@import './PlaylistDetails.scss';
+@use './PlaylistDetails.scss';
 </style>

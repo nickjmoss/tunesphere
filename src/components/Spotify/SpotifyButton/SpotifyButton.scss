@@ -1,4 +1,5 @@
-@import "../../../styles/variables.scss";
+@use "../../../styles/variables.scss" as *;
+@use "sass:color";
 
 .primary {
     background-color: $spotify-green;
@@ -48,7 +49,7 @@
 
 .text {
     background-color: transparent;
-    color: darken($spotify-white, 30);
+    color: color.adjust($spotify-white, $lightness: -30%);
     border: none;
     font-weight: 700;
     text-transform: uppercase;
