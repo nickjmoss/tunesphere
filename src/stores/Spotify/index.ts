@@ -86,20 +86,34 @@ export const useSpotifyStore = defineStore('SpotifyStore', {
                     '/api/refresh_token?refresh_token=' +
                         localStorage.getItem('refreshToken'),
                 );
-                if (data?.error) {
-                    throw new Error(
-                        'Invalid refresh token, please login again.',
-                    );
-                }
-                const { access_token } = data;
+
+                const { access_token, refresh_token } = data;
                 this.setAccessToken(access_token);
+                // Spotify may rotate the refresh token; persist the new one to
+                // extend the six-month window when it is returned.
+                if (refresh_token) {
+                    this.setRefreshToken(refresh_token);
+                }
                 this.setTokenTimestamp();
                 window.location.reload();
             } catch (err) {
+                // A 401 means the refresh token has expired or been revoked
+                // (invalid_grant). Discard the stored tokens and send the user
+                // back to the login page to re-authenticate — do not retry.
+                if (axios.isAxiosError(err) && err.response?.status === 401) {
+                    console.warn(
+                        'Refresh token expired, please login again.',
+                    );
+                    this.removeAccessToken();
+                    this.removeRefreshToken();
+                    this.removeTokenTimestamp();
+                    window.location.href = '/';
+                    return;
+                }
+
+                // Any other failure is treated as transient: keep the stored
+                // tokens so the next load can retry the refresh.
                 console.error(err);
-                this.removeAccessToken();
-                this.removeRefreshToken();
-                this.removeTokenTimestamp();
             }
         },
         removeAccessToken() {
